@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Романівський ліцей ім. М.Т. Рильського</title>
+    <style>
+        /* --- Основні налаштування та змінні --- */
+        :root {
+            --ua-blue: #0057B7;
+            --ua-yellow: #FFD700;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --bg-light: #f9f9f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            /* Градієнтний фон у національних кольорах */
+            background: linear-gradient(135deg, var(--ua-blue) 0%, var(--ua-blue) 50%, var(--ua-yellow) 50%, var(--ua-yellow) 100%);
+            background-attachment: fixed;
+        }
+
+        /* --- Контейнер для контенту --- */
+        .wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+            background-color: rgba(255, 255, 255, 0.96); /* Напівпрозорий білий */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        /* --- Шапка сайту --- */
+        header {
+            background-color: var(--ua-blue);
+            color: var(--text-light);
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--ua-yellow);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* --- Навігація --- */
+        nav {
+            background-color: #fff;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--ua-blue);
+            border-bottom: 2px solid var(--ua-yellow);
+        }
+
+        /* --- Головний банер (Hero Section) --- */
+        .hero {
+            background: url('https://via.placeholder.com/1200x400/0057B7/ffffff?text=Ласкаво+просимо+до+школи') center/cover no-repeat;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 87, 183, 0.4); /* Синє затемнення */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 10px;
+            border: 2px solid var(--ua-yellow);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--ua-yellow);
+        }
+
+        /* --- Секції контенту --- */
+        section {
+            padding: 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        h2.section-title {
+            color: var(--ua-blue);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        h2.section-title::after {
+            content: " ";
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--ua-yellow);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Про Рильського --- */
+        .rylsky-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .rylsky-img {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .rylsky-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .rylsky-text {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        blockquote {
+            background: #f0f7ff;
+            border-left: 5px solid var(--ua-blue);
+            margin: 20px 0;
+            padding: 15px;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* --- Новини (Картки) --- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .news-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            background-color: var(--ua-blue);
+            height: 10px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body h3 {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--ua-blue);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            background-color: #004494;
+        }
+
+        /* --- Футер --- */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-top: 5px solid var(--ua-yellow);
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-logo {
+            color: var(--ua-yellow);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* --- Адаптивність --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.5rem; }
+            .hero h2 { font-size: 1.8rem; }
+            nav a { display: block; margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <header>
+        <div class="container">
+            <h1>Романівський ліцей</h1>
+            <p>імені Максима Тадейовича Рильського</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#home">Головна</a>
+        <a href="#about">Про школу</a>
+        <a href="#patron">Наш патрон</a>
+        <a href="#news">Новини</a>
+        <a href="#contacts">Контакти</a>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Навчання. Творчість. Патріотизм.</h2>
+            <p>Виховуємо майбутнє України з повагою до минулого</p>
+        </div>
+    </section>
+
+    <section id="patron">
+        <h2 class="section-title">Слово про Максима Рильського</h2>
+        <div class="rylsky-section">
+            <div class="rylsky-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Maksym_Rylsky_1952.jpg/440px-Maksym_Rylsky_1952.jpg" alt="Максим Рильський">
+            </div>
+            <div class="rylsky-text">
+                <p>Наша школа з гордістю носить ім'я видатного українського поета-неокласика, перекладача та громадського діяча Максима Тадейовича Рильського. Його життя тісно пов'язане з Романівкою, де він черпав натхнення для своєї творчості.</p>
+                <blockquote>
+                    "Мова — втілення думки. Що багатша думка, то багатша мова. Любімо її, вивчаймо її, розвиваймо її!"
+                </blockquote>
+                <p>Ми прагнемо виховати наших учнів у дусі любові до рідного слова та культури, як заповідав великий митець.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="news">
+        <h2 class="section-title">Шкільні новини</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="card-header"></div>
+                <div class="card-body">
+                    <h3>День знань</h3>
+                    <p>Урочиста лінійка, присвячена початку нового навчального року, відбудеться 1 вересня о 09:00.</p>
+                    <a href="#" class="btn">Детальніше</a>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="card-header"></div>
+                <div class="card-body">
+                    <h3>Тиждень української мови</h3>
+                    <p>Запрошуємо учнів взяти участь у конкурсі читців поезії Максима Рильського.</p>
+                    <a href="#" class="btn">Детальніше</a>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="card-header"></div>
+                <div class="card-body">
+                    <h3>Благодійний ярмарок</h3>
+                    <p>Збір коштів на підтримку ЗСУ. Разом до перемоги! Запрошуємо батьків та гостей.</p>
+                    <a href="#" class="btn">Детальніше</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Про наш заклад</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto;">
+            Романівський ліцей — це сучасний освітній простір, де кожен учень може розкрити свій потенціал. Ми забезпечуємо якісну освіту, використовуємо новітні технології та створюємо безпечне середовище для розвитку дитини. Наші вчителі — професіонали своєї справи, які постійно вдосконалюються.
+        </p>
+    </section>
+
+    <footer id="contacts">
+        <span class="footer-logo">Романівський ліцей ім. М.Т. Рильського</span>
+        <p>Адреса: Житомирська область, Житомирський район, с. Романівка</p>
+        <p>Email: romanivka-school@example.com</p>
+        <p>Телефон: +38 (0XX) XXX-XX-XX</p>
+        <br>
+        <p style="font-size: 0.8rem; opacity: 0.6;">&copy; 2024 Всі права захищено. Слава Україні!</p>
+    </footer>
+</div>
+
+</body>
+</html>
